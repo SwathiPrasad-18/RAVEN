@@ -1,0 +1,74 @@
+version: "3.9"
+
+# ─── RAVEN Toolkit - Docker Compose ──────────────────────────────────────────
+# Usage:
+#   docker compose up -d          → Start in background
+#   docker compose exec raven bash → Interactive shell
+#   docker compose run raven raven decode "SGVsbG8="
+#   docker compose run raven raven classify /work/challenge.txt
+#   docker compose down           → Stop and remove containers
+
+services:
+  raven:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: raven-toolkit:latest
+    container_name: raven-toolkit
+    stdin_open: true
+    tty: true
+    
+    # Mount volumes for persistent data and challenge files
+    volumes:
+      - ./reports:/raven/reports          # Persist reports
+      - ./logs:/raven/logs                # Persist logs
+      - ./wordlists:/raven/wordlists      # Custom wordlists
+      - ./configs:/raven/configs          # Configurations
+      - ${CTF_WORKDIR:-./work}:/work:ro   # Challenge files (read-only)
+    
+    # Environment
+    environment:
+      - RAVEN_LOG_LEVEL=info
+      - RAVEN_REPORTS_DIR=/raven/reports
+      - TERM=xterm-256color
+    
+    # Network for recon (host mode optional)
+    network_mode: bridge
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M
+    
+    # Keep alive
+    command: ["--no-banner", "dashboard"]
+    restart: unless-stopped
+
+  # ── Optional: Report viewer web UI ──────────────────────────────────────────
+  report-viewer:
+    image: python:3.11-slim
+    container_name: raven-reports
+    volumes:
+      - ./reports:/reports:ro
+    ports:
+      - "8765:8765"
+    command: >
+      python3 -c "
+      import http.server, os
+      os.chdir('/reports')
+      handler = http.server.SimpleHTTPRequestHandler
+      with http.server.HTTPServer(('0.0.0.0', 8765), handler) as httpd:
+          print('Report viewer: http://localhost:8765')
+          httpd.serve_forever()
+      "
+    profiles:
+      - reports  # Only started with: docker compose --profile reports up
+
+volumes:
+  raven-reports:
+    driver: local
+  raven-logs:
+    driver: local

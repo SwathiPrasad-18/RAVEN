@@ -1,0 +1,30 @@
+# RAVEN Toolkit - Python Dependencies
+# =====================================
+# Install: pip install -r requirements.txt
+
+# ── Core UI ──────────────────────────────────────────────────────────────────
+rich>=13.7.0           # Terminal UI — colors, panels, tables, progress bars
+typer>=0.9.0           # Optional: alternative CLI builder
+
+# ── Pwn & Binary ─────────────────────────────────────────────────────────────
+pwntools>=4.12.0       # CTF exploitation framework (pwn module)
+
+# ── Crypto ───────────────────────────────────────────────────────────────────
+pycryptodome>=3.20.0   # AES, RSA, DES, hashing utilities
+sympy>=1.12            # RSA math: factorint, modular inverse
+gmpy2>=2.1.5           # Fast big integer math for RSA attacks
+
+# ── Network ──────────────────────────────────────────────────────────────────
+requests>=2.31.0       # HTTP requests (optional, http.client used by default)
+urllib3>=2.0.0         # SSL/TLS handling
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+# All standard library: json, re, struct, hashlib, base64, binascii, etc.
+
+# ── Optional: AI/ML ──────────────────────────────────────────────────────────
+# scikit-learn>=1.4.0  # Uncomment for ML-based classifier
+# numpy>=1.26.0        # Uncomment for numpy support
+
+# ── Development ──────────────────────────────────────────────────────────────
+# pytest>=8.0.0        # Uncomment for running tests
+# black>=24.0.0        # Uncomment for code formatting

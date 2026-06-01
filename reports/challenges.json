@@ -1,0 +1,39 @@
+[
+  {
+    "timestamp": "2026-05-25T04:59:50.567696",
+    "input": "This login page uses JWT tokens for authentication. The source code shows the secret key is loaded from config.",
+    "result": {
+      "category": "web",
+      "confidence": 75.0,
+      "subcategory": "jwt",
+      "difficulty": "Medium",
+      "keywords_found": [
+        "login",
+        "jwt",
+        "token"
+      ],
+      "attack_paths": [
+        "Decode JWT at jwt.io or with raven decode",
+        "Test alg=none attack: set algorithm to 'none'",
+        "Try weak secret bruteforce with hashcat/john",
+        "Check RS256 -> HS256 algorithm confusion attack",
+        "Inspect payload claims for privilege escalation",
+        "Test kid parameter injection"
+      ],
+      "tools_suggested": [
+        "jwt_tool",
+        "hashcat",
+        "jwt.io"
+      ],
+      "notes": "JWT tokens can be decoded without a key \u2014 start by decoding and reading claims.",
+      "all_scores": {
+        "web": 3.0,
+        "crypto": 1.0,
+        "pwn": 0.0,
+        "reverse": 0.0,
+        "forensics": 0.0,
+        "misc": 0.0
+      }
+    }
+  }
+]
